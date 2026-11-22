@@ -11,7 +11,7 @@ import (
 
 func handlerLogin(s *state, cmd command) error {
 	if len(cmd.args) == 0 {
-		return errors.New("missing username")
+		return fmt.Errorf("usage: %s <name>", cmd.name)
 	}
 
 	userName := cmd.args[0]
@@ -21,7 +21,7 @@ func handlerLogin(s *state, cmd command) error {
 	}
 
 	if err := s.cfg.SetUser(user.Name); err != nil {
-		return err
+		return fmt.Errorf("couldn't set current user: %w", err)
 	}
 
 	fmt.Printf("User %s has been set", userName)
