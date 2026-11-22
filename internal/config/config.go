@@ -43,6 +43,10 @@ func Read() (Config, error) {
 
 func (cfg *Config) SetUser(userName string) error {
 	cfg.CurrentUserName = userName
+	return write(*cfg)
+}
+
+func write(cfg Config) error {
 
 	cfgPath, err := getConfigFilePath()
 	if err != nil {
