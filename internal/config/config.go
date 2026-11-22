@@ -8,11 +8,11 @@ import (
 const configFileName = ".gatorconfig.json"
 
 type Config struct {
-	DBUrl           string `json:"db_url"`
+	DBURL           string `json:"db_url"`
 	CurrentUserName string `json:"current_user_name"`
 }
 
-func getConfiFilePath() (string, error) {
+func getConfigFilePath() (string, error) {
 	homePath, err := os.UserHomeDir()
 	if err != nil {
 		return "", err
@@ -22,7 +22,7 @@ func getConfiFilePath() (string, error) {
 }
 
 func Read() (Config, error) {
-	cfgPath, err := getConfiFilePath()
+	cfgPath, err := getConfigFilePath()
 	if err != nil {
 		return Config{}, err
 	}
@@ -43,7 +43,7 @@ func Read() (Config, error) {
 func (cfg *Config) SetUser(userName string) error {
 	cfg.CurrentUserName = userName
 
-	cfgPath, err := getConfiFilePath()
+	cfgPath, err := getConfigFilePath()
 	if err != nil {
 		return err
 	}
