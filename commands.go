@@ -10,12 +10,12 @@ type command struct {
 }
 
 type commands struct {
-	commandsHandlers map[string]func(*state, command) error
+	registeredCommands map[string]func(*state, command) error
 }
 
 func (c *commands) run(s *state, cmd command) error {
 
-	handler, ok := c.commandsHandlers[cmd.name]
+	handler, ok := c.registeredCommands[cmd.name]
 	if !ok {
 		return fmt.Errorf("Command %s isn't recognized", cmd.name)
 	}
@@ -23,5 +23,5 @@ func (c *commands) run(s *state, cmd command) error {
 }
 
 func (c *commands) register(name string, f func(*state, command) error) {
-	c.commandsHandlers[name] = f
+	c.registeredCommands[name] = f
 }
