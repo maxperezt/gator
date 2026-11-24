@@ -1,8 +1,12 @@
 package main
 
 import (
+	"context"
 	"errors"
 	"fmt"
+
+	"github.com/google/uuid"
+	"github.com/maxpt95/gator/internal/database"
 )
 
 func handlerLogin(s *state, cmd command) error {
@@ -11,11 +15,37 @@ func handlerLogin(s *state, cmd command) error {
 	}
 
 	userName := cmd.args[0]
-	if err := s.cfg.SetUser(userName); err != nil {
+	user, err := s.db.GetUser(context.Background(), userName)
+	if err != nil {
+		return fmt.Errorf("error looking for user %v: %v", userName, err)
+	}
+
+	if err := s.cfg.SetUser(user.Name); err != nil {
 		return err
 	}
 
 	fmt.Printf("User %s has been set", userName)
+
+	return nil
+}
+
+func handlerRegister(s *state, cmd command) error {
+	if len(cmd.args) == 0 {
+		return errors.New("missing username")
+	}
+
+	userName := cmd.args[0]
+	userParams := database.CreateUserParams{Name: userName, ID: uuid.New()}
+	user, err := s.db.CreateUser(context.Background(), userParams)
+	if err != nil {
+		return fmt.Errorf("error registering user %v: %v", userName, err)
+	}
+
+	if err := s.cfg.SetUser(user.Name); err != nil {
+		return err
+	}
+
+	fmt.Printf("User succesfully registered: \n %v", user)
 
 	return nil
 }

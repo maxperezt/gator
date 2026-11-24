@@ -1,14 +1,18 @@
 package main
 
 import (
+	"database/sql"
 	"log"
 	"os"
 
+	_ "github.com/lib/pq"
 	"github.com/maxpt95/gator/internal/config"
+	"github.com/maxpt95/gator/internal/database"
 )
 
 type state struct {
 	cfg *config.Config
+	db  *database.Queries
 }
 
 func main() {
@@ -18,8 +22,16 @@ func main() {
 	}
 	programState := &state{cfg: &cfg}
 
+	db, err := sql.Open("postgres", programState.cfg.DBURL)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	programState.db = database.New(db)
+
 	cmds := commands{registeredCommands: make(map[string]func(*state, command) error)}
 	cmds.register("login", handlerLogin)
+	cmds.register("register", handlerRegister)
 
 	if len(os.Args) < 2 {
 		log.Fatal("Usage: gator <command> [args...]")
@@ -29,4 +41,5 @@ func main() {
 	if err := cmds.run(programState, cmd); err != nil {
 		log.Fatal(err)
 	}
+
 }
