@@ -26,7 +26,7 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-
+	defer db.Close()
 	programState.db = database.New(db)
 
 	cmds := commands{registeredCommands: make(map[string]func(*state, command) error)}
