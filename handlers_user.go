@@ -52,7 +52,7 @@ func handlerRegister(s *state, cmd command) error {
 	return nil
 }
 
-func handleUsers(s *state, cmd command) error {
+func handleListUsers(s *state, cmd command) error {
 	if len(cmd.args) > 0 {
 		return errors.New("expected no arguments")
 	}
@@ -63,7 +63,11 @@ func handleUsers(s *state, cmd command) error {
 	}
 
 	for _, user := range users {
-		printUser(user)
+		if user.Name == s.cfg.CurrentUserName {
+			fmt.Printf("* %v (current)\n", user.Name)
+			continue
+		}
+		fmt.Printf("* %v\n", user.Name)
 	}
 	return nil
 }
