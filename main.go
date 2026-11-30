@@ -34,6 +34,7 @@ func main() {
 	cmds.register("register", handlerRegister)
 	cmds.register("reset", handleReset)
 	cmds.register("users", handleListUsers)
+	cmds.register("agg", handleAgg)
 
 	if len(os.Args) < 2 {
 		log.Fatal("Usage: gator <command> [args...]")
