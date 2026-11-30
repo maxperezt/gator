@@ -46,7 +46,8 @@ func handlerRegister(s *state, cmd command) error {
 		return err
 	}
 
-	fmt.Printf("User succesfully registered: \n %v", user)
+	fmt.Println("User succesfully registered:")
+	printUser(user)
 
 	return nil
 }
@@ -62,13 +63,12 @@ func handleUsers(s *state, cmd command) error {
 	}
 
 	for _, user := range users {
-
-		if user.Name == s.cfg.CurrentUserName {
-			fmt.Println("* " + user.Name + " (current)")
-		} else {
-			fmt.Println("* " + user.Name)
-		}
+		printUser(user)
 	}
-
 	return nil
+}
+
+func printUser(user database.User) {
+	fmt.Printf(" * ID:      %v\n", user.ID)
+	fmt.Printf(" * Name:    %v\n", user.Name)
 }
