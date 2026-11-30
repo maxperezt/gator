@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"time"
 
 	"github.com/google/uuid"
 	"github.com/maxpt95/gator/internal/database"
@@ -31,11 +32,11 @@ func handlerLogin(s *state, cmd command) error {
 
 func handlerRegister(s *state, cmd command) error {
 	if len(cmd.args) == 0 {
-		return errors.New("missing username")
+		return fmt.Errorf("usage: %v <name>", cmd.name)
 	}
 
 	userName := cmd.args[0]
-	userParams := database.CreateUserParams{Name: userName, ID: uuid.New()}
+	userParams := database.CreateUserParams{Name: userName, ID: uuid.New(), CreatedAt: time.Now().UTC(), UpdatedAt: time.Now().UTC()}
 	user, err := s.db.CreateUser(context.Background(), userParams)
 	if err != nil {
 		return fmt.Errorf("error registering user %v: %v", userName, err)
