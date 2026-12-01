@@ -9,6 +9,29 @@ import (
 	"github.com/maxpt95/gator/internal/database"
 )
 
+func handlerListFeeds(s *state, cmd command) error {
+	if len(cmd.args) != 0 {
+		return fmt.Errorf("usage: %v", cmd.name)
+	}
+
+	feeds, err := s.db.GetFeeds(context.Background())
+	if err != nil {
+		return fmt.Errorf("couldn't retrieve feeds: %v", err)
+	}
+
+	for _, feed := range feeds {
+		user, err := s.db.GetUserById(context.Background(), feed.UserID)
+		if err != nil {
+			return fmt.Errorf("couldn't find feed's user: %v", err)
+		}
+
+		printFeed(feed)
+		fmt.Printf("* UserName:      %s\n", user.Name)
+		fmt.Println("=====================================")
+	}
+
+	return nil
+}
 func handlerAddFeed(s *state, cmd command) error {
 	if len(cmd.args) != 2 {
 		return fmt.Errorf("usage: %v <name> <url>", cmd.name)

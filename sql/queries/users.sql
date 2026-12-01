@@ -4,7 +4,10 @@ VALUES ($1, $2, $3, $4)
 RETURNING *;
 
 -- name: GetUser :one
-SELECT * FROM users WHERE users.name = $1;
+SELECT * FROM users WHERE name = $1;
+
+-- name: GetUserById :one
+SELECt * FROM users where id = $1;
 
 -- name: GetUsers :many
 SELECT * FROM users;
