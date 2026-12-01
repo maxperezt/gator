@@ -30,12 +30,12 @@ func main() {
 	programState.db = database.New(db)
 
 	cmds := commands{registeredCommands: make(map[string]func(*state, command) error)}
-	cmds.register("login", handlerLogin)
-	cmds.register("register", handlerRegister)
-	cmds.register("reset", handleReset)
-	cmds.register("users", handleListUsers)
-	cmds.register("agg", handleAgg)
-	cmds.register("addfeed", handleAddFeed)
+	cmds.register("login", handlerrLogin)
+	cmds.register("register", handlerrRegister)
+	cmds.register("reset", handlerReset)
+	cmds.register("users", handlerListUsers)
+	cmds.register("agg", handlerAgg)
+	cmds.register("addfeed", handlerAddFeed)
 
 	if len(os.Args) < 2 {
 		log.Fatal("Usage: gator <command> [args...]")

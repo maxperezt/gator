@@ -15,11 +15,11 @@ type commands struct {
 
 func (c *commands) run(s *state, cmd command) error {
 
-	handler, ok := c.registeredCommands[cmd.name]
+	handlerr, ok := c.registeredCommands[cmd.name]
 	if !ok {
 		return fmt.Errorf("unrecognized command %q", cmd.name)
 	}
-	return handler(s, cmd)
+	return handlerr(s, cmd)
 }
 
 func (c *commands) register(name string, f func(*state, command) error) {

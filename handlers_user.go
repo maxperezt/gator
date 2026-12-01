@@ -10,7 +10,7 @@ import (
 	"github.com/maxpt95/gator/internal/database"
 )
 
-func handlerLogin(s *state, cmd command) error {
+func handlerrLogin(s *state, cmd command) error {
 	if len(cmd.args) == 0 {
 		return fmt.Errorf("usage: %s <name>", cmd.name)
 	}
@@ -30,7 +30,7 @@ func handlerLogin(s *state, cmd command) error {
 	return nil
 }
 
-func handlerRegister(s *state, cmd command) error {
+func handlerrRegister(s *state, cmd command) error {
 	if len(cmd.args) == 0 {
 		return fmt.Errorf("usage: %v <name>", cmd.name)
 	}
@@ -52,7 +52,7 @@ func handlerRegister(s *state, cmd command) error {
 	return nil
 }
 
-func handleListUsers(s *state, cmd command) error {
+func handlerListUsers(s *state, cmd command) error {
 	if len(cmd.args) > 0 {
 		return errors.New("expected no arguments")
 	}

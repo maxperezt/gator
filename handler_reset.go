@@ -6,7 +6,7 @@ import (
 	"fmt"
 )
 
-func handleReset(s *state, cmd command) error {
+func handlerReset(s *state, cmd command) error {
 	if len(cmd.args) > 0 {
 		return errors.New("expected no arguments")
 	}

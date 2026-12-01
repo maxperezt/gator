@@ -9,7 +9,7 @@ import (
 	"github.com/maxpt95/gator/internal/database"
 )
 
-func handleAgg(s *state, cmd command) error {
+func handlerAgg(s *state, cmd command) error {
 	// if len(cmd.args) != 1 {
 	// 	return fmt.Errorf("usage: %v <feed-url>", cmd.name)
 	// }
@@ -26,7 +26,7 @@ func handleAgg(s *state, cmd command) error {
 	return nil
 }
 
-func handleAddFeed(s *state, cmd command) error {
+func handlerAddFeed(s *state, cmd command) error {
 	if len(cmd.args) != 2 {
 		return fmt.Errorf("usage: %v <name> <url>", cmd.name)
 	}
