@@ -25,7 +25,7 @@ type RSSItem struct {
 	PubDate     string `xml:"pubDate"`
 }
 
-func decodeFeed(feed *RSSFeed) {
+func (feed *RSSFeed) decodeFeed() {
 	feed.Channel.Title = html.UnescapeString(feed.Channel.Title)
 	feed.Channel.Description = html.UnescapeString(feed.Channel.Description)
 
@@ -57,7 +57,7 @@ func fetchFeed(ctx context.Context, feedURL string) (*RSSFeed, error) {
 	if err := xml.Unmarshal(data, &feed); err != nil {
 		return &RSSFeed{}, fmt.Errorf("couldn't parse feed's body: %v", err)
 	}
-	decodeFeed(&feed)
+	feed.decodeFeed()
 
 	return &feed, nil
 

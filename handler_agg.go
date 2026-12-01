@@ -3,6 +3,10 @@ package main
 import (
 	"context"
 	"fmt"
+	"time"
+
+	"github.com/google/uuid"
+	"github.com/maxpt95/gator/internal/database"
 )
 
 func handleAgg(s *state, cmd command) error {
@@ -19,5 +23,35 @@ func handleAgg(s *state, cmd command) error {
 
 	fmt.Println(feed)
 
+	return nil
+}
+
+func handleAddFeed(s *state, cmd command) error {
+	if len(cmd.args) != 2 {
+		return fmt.Errorf("usage: %v <name> <url>", cmd.name)
+	}
+	feedName := cmd.args[0]
+	feedUrl := cmd.args[1]
+
+	user, err := s.db.GetUser(context.Background(), s.cfg.CurrentUserName)
+	if err != nil {
+		return fmt.Errorf("couldn't retrieve logged user data: %v", err)
+	}
+	feed, err := s.db.CreateFeed(
+		context.Background(),
+		database.CreateFeedParams{
+			ID:        uuid.New(),
+			CreatedAt: time.Now().UTC(),
+			UpdatedAt: time.Now().UTC(),
+			Name:      feedName,
+			Url:       feedUrl,
+			UserID:    user.ID,
+		},
+	)
+	if err != nil {
+		return fmt.Errorf("couldn't create the feed: %v", err)
+	}
+
+	fmt.Printf("feed: %v\n", feed)
 	return nil
 }
