@@ -1,0 +1,42 @@
+package main
+
+import (
+	"context"
+	"fmt"
+	"time"
+
+	"github.com/google/uuid"
+	"github.com/maxpt95/gator/internal/database"
+)
+
+func handlerFollow(s *state, cmd command) error {
+	user, err := s.db.GetUser(context.Background(), s.cfg.CurrentUserName)
+	if err != nil {
+		return err
+	}
+
+	url := cmd.args[0]
+	feed, err := s.db.GetFeed(context.Background(), url)
+	if err != nil {
+		return err
+	}
+
+	_, err = s.db.CreateFeedFollow(
+		context.Background(),
+		database.CreateFeedFollowParams{
+			ID:        uuid.New(),
+			CreatedAt: time.Now().UTC(),
+			UpdatedAt: time.Now().UTC(),
+			FeedID:    feed.ID,
+			UserID:    user.ID,
+		},
+	)
+	if err != nil {
+		return fmt.Errorf("couldn't follow feed %s with user %s: %v", url, user.Name, err)
+	}
+
+	fmt.Printf("* feed: %s\n", feed.Name)
+	fmt.Printf("* user: %s\n", user.Name)
+
+	return nil
+}
