@@ -14,3 +14,12 @@ INNER JOIN inserted_feed_follow AS feed_follows
     ON users.id = feed_follows.user_id
 INNER JOIN feeds
     ON feed_follows.feed_id = feeds.id;
+
+-- name: GetFeedsFollowForUser :many
+SELECT 
+    feed_follows.*,
+    feeds.name,
+    users.name
+FROM feed_follows
+INNER JOIN users ON feed_follows.user_id = $1
+INNER JOIN feeds ON feed_follows.feed_id = feeds.id;
