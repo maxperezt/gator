@@ -72,8 +72,8 @@ func (q *Queries) CreateFeedFollow(ctx context.Context, arg CreateFeedFollowPara
 const getFeedsFollowForUser = `-- name: GetFeedsFollowForUser :many
 SELECT 
     feed_follows.id, feed_follows.created_at, feed_follows.updated_at, feed_follows.feed_id, feed_follows.user_id,
-    feeds.name,
-    users.name
+    feeds.name AS feed_name,
+    users.name AS user_name
 FROM feed_follows
 INNER JOIN users ON feed_follows.user_id = $1
 INNER JOIN feeds ON feed_follows.feed_id = feeds.id
@@ -85,8 +85,8 @@ type GetFeedsFollowForUserRow struct {
 	UpdatedAt time.Time
 	FeedID    uuid.UUID
 	UserID    uuid.UUID
-	Name      string
-	Name_2    string
+	FeedName  string
+	UserName  string
 }
 
 func (q *Queries) GetFeedsFollowForUser(ctx context.Context, userID uuid.UUID) ([]GetFeedsFollowForUserRow, error) {
@@ -104,8 +104,8 @@ func (q *Queries) GetFeedsFollowForUser(ctx context.Context, userID uuid.UUID) (
 			&i.UpdatedAt,
 			&i.FeedID,
 			&i.UserID,
-			&i.Name,
-			&i.Name_2,
+			&i.FeedName,
+			&i.UserName,
 		); err != nil {
 			return nil, err
 		}
