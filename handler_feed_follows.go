@@ -47,13 +47,14 @@ func handlerFollowing(s *state, cmd command) error {
 		return err
 	}
 
-	feeds, err := s.db.GetFeedsFollowForUser(context.Background(), user.ID)
+	follows, err := s.db.GetFeedsFollowForUser(context.Background(), user.ID)
 	if err != nil {
 		return err
 	}
 
-	for _, feed := range feeds {
-		fmt.Printf("* %v\n", feed.FeedName)
+	fmt.Printf("following: got %d rows\n", len(follows))
+	for _, follow := range follows {
+		fmt.Printf("* %v\n", follow.FeedName)
 	}
 
 	return nil
