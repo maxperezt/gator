@@ -35,8 +35,7 @@ func handlerFollow(s *state, cmd command) error {
 		return fmt.Errorf("couldn't follow feed %s with user %s: %v", url, user.Name, err)
 	}
 
-	fmt.Printf("* feed: %s\n", feed.Name)
-	fmt.Printf("* user: %s\n", user.Name)
+	printFeedFollow(user.Name, feed.Name)
 
 	return nil
 }
@@ -58,4 +57,9 @@ func handlerFollowing(s *state, cmd command) error {
 	}
 
 	return nil
+}
+
+func printFeedFollow(userName, feedName string) {
+	fmt.Printf("* feed: %s\n", feedName)
+	fmt.Printf("* user: %s\n", userName)
 }

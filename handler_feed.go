@@ -74,6 +74,8 @@ func handlerAddFeed(s *state, cmd command) error {
 	fmt.Println("Feed created successfully:")
 	printFeed(feed, user)
 	fmt.Println()
+	fmt.Println("Feed followed successfully:")
+	printFeedFollow(user.Name, feed.Name)
 	fmt.Println("=====================================")
 
 	return nil
