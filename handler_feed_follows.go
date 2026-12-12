@@ -60,6 +60,27 @@ func handlerListFeedFollows(s *state, cmd command, user database.User) error {
 	return nil
 }
 
+func handlerUnfollow(s *state, cmd command, user database.User) error {
+	if len(cmd.args) != 1 {
+		return fmt.Errorf("usage: %s <feed_url>", cmd.name)
+	}
+
+	feedUrl := cmd.args[0]
+	feed, err := s.db.GetFeed(context.Background(), feedUrl)
+	if err != nil {
+		return fmt.Errorf("couldn't retrieve the feed to be unfollowed: %v", err)
+	}
+
+	deleteParams := database.DeleteFeedFollowParams{
+		UserID: user.ID,
+		FeedID: feed.ID,
+	}
+	if err := s.db.DeleteFeedFollow(context.Background(), deleteParams); err != nil {
+		return fmt.Errorf("couldn't delete feed: %v", err)
+	}
+
+	return nil
+}
 func printFeedFollow(userName, feedName string) {
 	fmt.Printf("* feed: %s\n", feedName)
 	fmt.Printf("* user: %s\n", userName)
