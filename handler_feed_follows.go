@@ -79,6 +79,8 @@ func handlerUnfollow(s *state, cmd command, user database.User) error {
 		return fmt.Errorf("couldn't delete feed: %v", err)
 	}
 
+	fmt.Printf("%s unfollowed successfully!\n", feed.Name)
+
 	return nil
 }
 func printFeedFollow(userName, feedName string) {
