@@ -47,12 +47,17 @@ func handlerFollow(s *state, cmd command) error {
 func handlerListFeedFollows(s *state, cmd command) error {
 	user, err := s.db.GetUser(context.Background(), s.cfg.CurrentUserName)
 	if err != nil {
-		return err
+		return fmt.Errorf("couldn't get feed follows: %w", err)
 	}
 
 	follows, err := s.db.GetFeedsFollowForUser(context.Background(), user.ID)
 	if err != nil {
 		return err
+	}
+
+	if len(follows) == 0 {
+		fmt.Println("No feed follows found for this user.")
+		return nil
 	}
 
 	fmt.Printf("following: got %d rows\n", len(follows))
