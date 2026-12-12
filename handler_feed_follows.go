@@ -15,6 +15,10 @@ func handlerFollow(s *state, cmd command) error {
 		return err
 	}
 
+	if len(cmd.args) != 1 {
+		return fmt.Errorf("usage: %s <feed_url>", cmd.name)
+	}
+
 	url := cmd.args[0]
 	feed, err := s.db.GetFeed(context.Background(), url)
 	if err != nil {
