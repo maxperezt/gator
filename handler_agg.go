@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"log"
 	"time"
+
+	"github.com/maxpt95/gator/internal/database"
 )
 
 func handlerAgg(s *state, cmd command) error {
@@ -22,21 +24,24 @@ func handlerAgg(s *state, cmd command) error {
 
 	ticker := time.NewTicker(timeBetweenRequests)
 	for ; ; <-ticker.C {
-		scrapeFeeds(s)
+		scrapeNextFeed(s)
 	}
 
 }
 
-func scrapeFeeds(s *state) {
-	ctx := context.Background()
-
-	feed, err := s.db.GetNextFeedToFetch(ctx)
+func scrapeNextFeed(s *state) {
+	feed, err := s.db.GetNextFeedToFetch(context.Background())
 	if err != nil {
 		log.Printf("couldn't retrieve the next feed to fetch %v", err)
 		return
 	}
+	scrapeFeed(s.db, feed)
+}
 
-	if err := s.db.MarkFeedFetched(ctx, feed.ID); err != nil {
+func scrapeFeed(db *database.Queries, feed database.Feed) {
+	ctx := context.Background()
+
+	if err := db.MarkFeedFetched(ctx, feed.ID); err != nil {
 		log.Printf("couldn't set feed as fectched %v", err)
 		return
 	}
