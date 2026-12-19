@@ -1,3 +1,4 @@
+// Module responsible for fetching and parsing RSS XML over HTTP
 package main
 
 import (

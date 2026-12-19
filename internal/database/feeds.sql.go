@@ -106,7 +106,7 @@ func (q *Queries) GetFeeds(ctx context.Context) ([]Feed, error) {
 
 const getNextFeedToFetch = `-- name: GetNextFeedToFetch :one
 SELECT id, created_at, updated_at, name, url, user_id, last_fetched_at FROM feeds
-ORDER BY last_fetched_at DESC NULLS FIRST
+ORDER BY last_fetched_at ASC NULLS FIRST
 LIMIT 1
 `
 
@@ -128,8 +128,8 @@ func (q *Queries) GetNextFeedToFetch(ctx context.Context) (Feed, error) {
 const markFeedFetched = `-- name: MarkFeedFetched :exec
 UPDATE feeds
 SET 
-    last_fetched_at = CURRENT_TIMESTAMP,
-    updated_at = CURRENT_TIMESTAMP
+    last_fetched_at = NOW(),
+    updated_at = NOW()
 WHERE id = $1
 `
 
