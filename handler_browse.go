@@ -14,9 +14,10 @@ func handlerBrowse(s *state, cmd command, user database.User) error {
 	if len(cmd.args) > 1 {
 		return fmt.Errorf("usage %s [limit] limit defaults to %d", cmd.name, limit)
 	} else if len(cmd.args) == 1 {
-		limit, err := strconv.Atoi(cmd.args[1])
+		var err error
+		limit, err = strconv.Atoi(cmd.args[0])
 		if err != nil {
-			return fmt.Errorf("couldn't convert limit %s into an integer: %v", limit, err)
+			return fmt.Errorf("invalid limit %d: %w", limit, err)
 		}
 	}
 
@@ -28,7 +29,7 @@ func handlerBrowse(s *state, cmd command, user database.User) error {
 		},
 	)
 	if err != nil {
-		return fmt.Errorf("couldn't retrieve posts from feeds: %v", err)
+		return fmt.Errorf("couldn't retrieve posts from feeds: %w", err)
 	}
 
 	for _, post := range posts {
@@ -38,8 +39,10 @@ func handlerBrowse(s *state, cmd command, user database.User) error {
 	return nil
 }
 
-func printPost(post database.Post) {
-	fmt.Printf("* %s\n", post.Title)
-	fmt.Printf("  %s\n", post.Url)
-	fmt.Printf("  %s\n", post.PublishedAt)
+func printPost(post database.GetPostsForUserRow) {
+	fmt.Printf("%s from %s\n", post.PublishedAt.Time.Format("Mon Jan 2"), post.FeedName)
+	fmt.Printf("--- %s ---\n", post.Title)
+	fmt.Printf("    %v\n", post.Description)
+	fmt.Printf("Link: %s\n", post.Url)
+	fmt.Println("=====================================")
 }

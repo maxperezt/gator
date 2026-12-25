@@ -5,9 +5,12 @@ RETURNING *;
 
 -- name: GetPostsForUser :many
 SELECT  
-    posts.*
+    posts.*,
+    feeds.name AS feed_name
 FROM posts
 INNER JOIN feed_follows AS follows ON posts.feed_id = follows.feed_id
-INNER JOIN users ON follows.user_id = $1
+INNER JOIN feeds ON follows.feed_id = feeds.id
+WHERE
+   follows.user_id = $1
 ORDER BY published_at DESC
 LIMIT $2;
