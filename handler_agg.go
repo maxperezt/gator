@@ -63,7 +63,6 @@ func scrapeFeed(db *database.Queries, feed database.Feed) {
 		publishedTimestamp, err := parse.ParseTimestamp(item.PubDate)
 		if err != nil {
 			log.Printf("Couldn't parse feed publishing date: %v", err)
-			return
 		}
 
 		_, err = db.CreatePost(ctx, database.CreatePostParams{

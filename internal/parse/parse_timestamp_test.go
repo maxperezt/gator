@@ -20,6 +20,11 @@ func TestParseTimestamp(t *testing.T) {
 			input:    "Fri, 25 Dec 2026 10:06:01 +0000",
 			expected: "2026-12-25 10:06:01 +0000 UTC",
 		},
+		{
+			name:     "RFC1123",
+			input:    "Mon, 21 Jan 2013 00:00:00 GMT",
+			expected: "2013-01-21 00:00:00 +0000 UTC",
+		},
 	}
 
 	for _, c := range cases {
