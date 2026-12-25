@@ -4,8 +4,8 @@ VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
 RETURNING *;
 
 -- name: GetPostsForUser :many
-SELECT 
-    *
+SELECT  
+    posts.*
 FROM posts
 INNER JOIN feed_follows AS follows ON posts.feed_id = follows.feed_id
 INNER JOIN users ON follows.user_id = $1
