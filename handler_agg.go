@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"database/sql"
 	"fmt"
 	"log"
 	"strings"
@@ -60,9 +61,12 @@ func scrapeFeed(db *database.Queries, feed database.Feed) {
 	for _, item := range feedData.Channel.Item {
 		fmt.Printf("* %s | publication date: %s\n", item.Title, item.PubDate)
 
-		publishedTimestamp, err := parse.ParseTimestamp(item.PubDate)
-		if err != nil {
-			log.Printf("Couldn't parse feed publishing date: %v", err)
+		publishedAt := sql.NullTime{}
+		if t, err := parse.ParseTimestamp(item.PubDate); err == nil {
+			publishedAt = sql.NullTime{
+				Time:  t,
+				Valid: true,
+			}
 		}
 
 		_, err = db.CreatePost(ctx, database.CreatePostParams{
@@ -72,7 +76,7 @@ func scrapeFeed(db *database.Queries, feed database.Feed) {
 			Title:       item.Title,
 			Url:         item.Link,
 			Description: item.Description,
-			PublishedAt: publishedTimestamp,
+			PublishedAt: publishedAt,
 			FeedID:      feed.ID,
 		},
 		)
