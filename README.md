@@ -12,7 +12,7 @@ aggreGator is a command-line RSS feed aggregator.
 ## Requirements
 
 - [Go](https://webinstall.dev/golang/)
-- [PostgresSQL](https://www.postgresql.org/download/)
+- [PostgreSQL](https://www.postgresql.org/download/)
 - [Goose](https://github.com/pressly/goose)
 
 ## Setup
@@ -26,6 +26,9 @@ Clone this repository. You'll need it for setting up the gator database schema:
 Install the gator binary in your $GOPATH/bin directory:
 
 `go install github.com/maxperezt/gator@latest`
+
+> [!NOTE]
+> Make sure `$(go env GOPATH)/bin` is in your `PATH` so you can run `gator` from anywhere.
 
 Create the gator config file in your home directory:
 
@@ -53,19 +56,20 @@ export GOOSE_MIGRATION_DIR=<gator-path>/sql/schema
 
 Build the full gator database schema with 
 
-`goose up-to 5`
+`goose up`
 
 ### Register Your First User
 
 Use the `gator register` command to register your first user:
 
-`gator register mexperezt`
+`gator register maxperezt`
 
 Registering your first user will finish setting up your `.gatorconfig.json` as it will add the user to the config file automatically.
 
 ```json
 {
-    "current_user_name":"maxperezt"
+  "db_url": "postgres://username:password@host:port/database?sslmode=disable",
+  "current_user_name": "maxperezt"
 }
 ```
 
