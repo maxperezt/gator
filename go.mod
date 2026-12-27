@@ -1,4 +1,4 @@
-module github.com/maxpt95/gator
+module github.com/maxperezt/gator
 
 go 1.27.4
 

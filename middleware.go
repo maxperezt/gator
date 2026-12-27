@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/maxpt95/gator/internal/database"
+	"github.com/maxperezt/gator/internal/database"
 )
 
 func middlewareLoggedIn(handler func(s *state, cmd command, user database.User) error) func(*state, command) error {

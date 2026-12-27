@@ -6,7 +6,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/maxpt95/gator/internal/database"
+	"github.com/maxperezt/gator/internal/database"
 )
 
 func handlerListFeeds(s *state, cmd command) error {
